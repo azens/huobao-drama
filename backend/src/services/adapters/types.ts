@@ -73,6 +73,9 @@ export interface AIConfig {
   baseUrl: string
   apiKey: string
   model: string
+  endpoint?: string
+  queryEndpoint?: string
+  pollEndpoint?: string
 }
 
 export interface ImageGenerationRecord {

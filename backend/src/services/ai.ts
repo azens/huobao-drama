@@ -13,6 +13,9 @@ export interface AIConfig {
   baseUrl: string
   apiKey: string
   model: string
+  endpoint?: string
+  queryEndpoint?: string
+  pollEndpoint?: string
 }
 
 export function getTextProviderBaseUrl(config: AIConfig) {
@@ -59,6 +62,9 @@ export function getActiveConfig(serviceType: ServiceType): AIConfig | null {
     baseUrl: active.baseUrl,
     apiKey: active.apiKey,
     model: models[0] || '',
+    endpoint: active.endpoint || undefined,
+    queryEndpoint: active.queryEndpoint || undefined,
+    pollEndpoint: active.pollEndpoint || undefined,
   }
 }
 
@@ -101,5 +107,8 @@ export function getConfigById(id: number): AIConfig | null {
     baseUrl: row.baseUrl,
     apiKey: row.apiKey,
     model: models[0] || '',
+    endpoint: row.endpoint || undefined,
+    queryEndpoint: row.queryEndpoint || undefined,
+    pollEndpoint: row.pollEndpoint || undefined,
   }
 }
